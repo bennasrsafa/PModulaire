@@ -1,0 +1,42 @@
+<div style="max-width: 650px; margin: 40px auto; padding: 30px;
+            border: 1px solid #dee2e6; border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+
+  <h2 style="color: #343a40; margin-bottom: 24px;">
+    Détails de la Suggestion
+  </h2>
+
+  <div *ngIf="suggestion; else notFound">
+
+    <p><strong>Titre :</strong> {{ suggestion.title }}</p>
+    <p><strong>Catégorie :</strong> {{ suggestion.category }}</p>
+    <p><strong>Date :</strong> {{ suggestion.date | date:'dd MMMM yyyy' }}</p>
+    <p><strong>Description :</strong> {{ suggestion.description }}</p>
+
+    <p>
+      <strong>Statut :</strong>
+      <span
+        [style.background-color]="getStatusColor(suggestion.status)"
+        style="color: white; padding: 3px 10px; border-radius: 4px;
+               font-size: 0.85rem; margin-left: 8px;">
+        {{ getStatusLabel(suggestion.status) }}
+      </span>
+    </p>
+
+    <p><strong>👍 Likes :</strong> {{ suggestion.nbLikes }}</p>
+
+  </div>
+
+  <ng-template #notFound>
+    <p style="color: #dc3545;">
+      ❌ Suggestion introuvable (id: {{ id }})
+    </p>
+  </ng-template>
+
+  <button (click)="backToList()"
+    style="margin-top: 20px; background-color: #6c757d; color: white;
+           border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer;">
+    ← Retour à la liste
+  </button>
+
+</div>

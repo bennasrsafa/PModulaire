@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { Suggestion } from '../../models/suggestion';
 
 @Component({
@@ -9,7 +10,6 @@ import { Suggestion } from '../../models/suggestion';
 export class ListSuggestionComponent {
 
   searchText: string = '';
-
   favorites: Suggestion[] = [];
 
   suggestions: Suggestion[] = [
@@ -51,6 +51,8 @@ export class ListSuggestionComponent {
     }
   ];
 
+  constructor(private router: Router) {}
+
   get filteredSuggestions(): Suggestion[] {
     if (!this.searchText) return this.suggestions;
     const text = this.searchText.toLowerCase();
@@ -74,10 +76,14 @@ export class ListSuggestionComponent {
     }
   }
 
+  goToDetails(id: number): void {
+    this.router.navigate(['/suggestions', id]);
+  }
+
   getStatusColor(status: string): string {
-    if (status === 'acceptee') return '#198754';  
-    if (status === 'refusee') return '#dc3545';   
-    return '#fd7e14';                              
+    if (status === 'acceptee') return '#198754';
+    if (status === 'refusee') return '#dc3545';
+    return '#fd7e14';
   }
 
   getStatusLabel(status: string): string {
