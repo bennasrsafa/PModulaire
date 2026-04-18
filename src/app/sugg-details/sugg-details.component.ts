@@ -51,7 +51,7 @@ export class SuggDetailsComponent implements OnInit {
     }
   ];
 
-  constructor(private route: ActivatedRoute, private router: Router) {}
+  constructor(private route: ActivatedRoute, private router: Router) {} //injection des dépendances
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {

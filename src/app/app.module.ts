@@ -14,6 +14,7 @@ import { NotfoundComponent } from './core/notfound/notfound.component';
     FooterComponent,
     HomeComponent,
     NotfoundComponent
+    // ✅ SuggestionFormComponent retiré ici, il est dans SuggestionsModule
   ],
   imports: [
     BrowserModule,

@@ -8,7 +8,7 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent },
   {
     path: 'suggestions',
-    loadChildren: () =>
+    loadChildren: () => // layz loading du module SuggestionsModule pour optimiser les performances de l'application en ne chargeant ce module que lorsque l'utilisateur accède à la route correspondante
       import('./features/suggestions/suggestions.module')
         .then(m => m.SuggestionsModule)
   },

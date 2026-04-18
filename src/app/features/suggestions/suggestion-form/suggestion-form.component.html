@@ -1,0 +1,100 @@
+<div style="max-width: 650px; margin: 40px auto; padding: 30px;
+            border: 1px solid #dee2e6; border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+
+  <h2 style="color: #343a40; margin-bottom: 24px;">Ajouter une Suggestion</h2>
+
+  <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+
+    <!-- Titre -->
+    <div style="margin-bottom: 16px;">
+      <label style="display:block; color: #0d6efd; margin-bottom: 6px;">Titre :</label>
+      <input
+        formControlName="title"
+        type="text"
+        style="width: 100%; padding: 10px; border: 1px solid #ccc;
+               border-radius: 6px; font-size: 1rem; box-sizing: border-box;"
+      />
+      <div *ngIf="suggestionForm.get('title')?.invalid && suggestionForm.get('title')?.touched">
+        <small *ngIf="suggestionForm.get('title')?.errors?.['required']"
+               style="color: red;">Le titre est obligatoire.</small>
+        <small *ngIf="suggestionForm.get('title')?.errors?.['minlength']"
+               style="color: red;">Le titre doit contenir au minimum 5 caractères.</small>
+        <small *ngIf="suggestionForm.get('title')?.errors?.['pattern']"
+               style="color: red;">Le titre doit commencer par une majuscule et ne contenir que des lettres.</small>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div style="margin-bottom: 16px;">
+      <label style="display:block; color: #0d6efd; margin-bottom: 6px;">Description :</label>
+      <textarea
+        formControlName="description"
+        rows="4"
+        style="width: 100%; padding: 10px; border: 1px solid #ccc;
+               border-radius: 6px; font-size: 1rem; box-sizing: border-box; resize: vertical;"
+      ></textarea>
+      <div *ngIf="suggestionForm.get('description')?.invalid && suggestionForm.get('description')?.touched">
+        <small *ngIf="suggestionForm.get('description')?.errors?.['required']"
+               style="color: red;">La description est obligatoire.</small>
+        <small *ngIf="suggestionForm.get('description')?.errors?.['minlength']"
+               style="color: red;">La description doit contenir au minimum 30 caractères.</small>
+      </div>
+    </div>
+
+    <!-- Catégorie -->
+    <div style="margin-bottom: 16px;">
+      <label style="display:block; color: #0d6efd; margin-bottom: 6px;">Catégorie :</label>
+      <select
+        formControlName="category"
+        style="width: 100%; padding: 10px; border: 1px solid #ccc;
+               border-radius: 6px; font-size: 1rem; box-sizing: border-box;">
+        <option value="">-- Sélectionnez une catégorie --</option>
+        <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+      </select>
+      <div *ngIf="suggestionForm.get('category')?.invalid && suggestionForm.get('category')?.touched">
+        <small *ngIf="suggestionForm.get('category')?.errors?.['required']"
+               style="color: red;">La catégorie est obligatoire.</small>
+      </div>
+    </div>
+
+    <!-- Date (readonly) -->
+    <div style="margin-bottom: 16px;">
+      <label style="display:block; color: #0d6efd; margin-bottom: 6px;">Date :</label>
+      <input
+        formControlName="date"
+        type="text"
+        readonly
+        style="width: 100%; padding: 10px; border: 1px solid #ccc;
+               border-radius: 6px; font-size: 1rem; box-sizing: border-box;
+               background-color: #f8f9fa; color: #555;"
+      />
+    </div>
+
+    <!-- Status (readonly) -->
+    <div style="margin-bottom: 24px;">
+      <label style="display:block; color: #0d6efd; margin-bottom: 6px;">Status :</label>
+      <input
+        formControlName="status"
+        type="text"
+        readonly
+        style="width: 100%; padding: 10px; border: 1px solid #ccc;
+               border-radius: 6px; font-size: 1rem; box-sizing: border-box;
+               background-color: #f8f9fa; color: #555;"
+      />
+    </div>
+
+    <!-- Bouton Soumettre -->
+    <button
+      type="submit"
+      [disabled]="suggestionForm.invalid"
+      style="background-color: #0d6efd; color: white; border: none;
+             padding: 10px 24px; border-radius: 6px; font-size: 1rem;
+             cursor: pointer; opacity: 1;"
+      [style.opacity]="suggestionForm.invalid ? '0.5' : '1'"
+      [style.cursor]="suggestionForm.invalid ? 'not-allowed' : 'pointer'">
+      Soumettre
+    </button>
+
+  </form>
+</div>
