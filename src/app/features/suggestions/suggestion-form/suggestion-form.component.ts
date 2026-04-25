@@ -1,16 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { Suggestion } from '../../../models/suggestion';
-import { ListSuggestionComponent } from '../../../core/list-suggestion/list-suggestion.component';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SuggestionService } from '../../../core/Services/suggestion.service';
 
 @Component({
   selector: 'app-suggestion-form',
-  templateUrl: './suggestion-form.component.html',
-  styleUrl: './suggestion-form.component.css'
+  templateUrl: './suggestion-form.component.html'
 })
-export class SuggestionFormComponent {
+export class SuggestionFormComponent implements OnInit {
+  id!: number;
+  isUpdateMode: boolean = false;
 
+  // Liste des catégories demandée par le template HTML
   categories: string[] = [
     'Infrastructure et bâtiments',
     'Technologie et services numériques',
@@ -25,48 +26,42 @@ export class SuggestionFormComponent {
   ];
 
   suggestionForm = new FormGroup({
-    title: new FormControl('', [
-      Validators.required,
-      Validators.minLength(5),
-      Validators.pattern('^[A-Z][a-zA-Z ]*$')
-    ]),
-    description: new FormControl('', [
-      Validators.required,
-      Validators.minLength(30)
-    ]),
+    title: new FormControl('', [Validators.required, Validators.minLength(5)]),
+    description: new FormControl('', [Validators.required, Validators.minLength(30)]),
     category: new FormControl('', [Validators.required]),
-    date: new FormControl({ value: this.getTodayDate(), disabled: true }),
-    status: new FormControl({ value: 'en attente', disabled: true })
+    status: new FormControl('en attente'),
+    nbLikes: new FormControl(0)
   });
 
-  constructor(private router: Router) {}
+  constructor(
+    private service: SuggestionService,
+    private router: Router,
+    private actR: ActivatedRoute
+  ) {}
 
-  getTodayDate(): string {
-    const today = new Date();
-    const dd = String(today.getDate()).padStart(2, '0');
-    const mm = String(today.getMonth() + 1).padStart(2, '0');
-    const yyyy = today.getFullYear();
-    return `${dd}/${mm}/${yyyy}`;
+  ngOnInit(): void {
+    this.id = this.actR.snapshot.params['id'];
+    if (this.id) {
+      this.isUpdateMode = true;
+      this.service.getSuggestionById(this.id).subscribe((data) => {
+        this.suggestionForm.patchValue(data); // Remplit le formulaire pour modification
+      });
+    }
   }
 
   onSubmit(): void {
     if (this.suggestionForm.valid) {
-      const newId = ListSuggestionComponent.suggestions.length > 0
-        ? Math.max(...ListSuggestionComponent.suggestions.map(s => s.id)) + 1
-        : 1;
-
-      const newSuggestion: Suggestion = {
-        id: newId,
-        title: this.suggestionForm.get('title')!.value!,
-        description: this.suggestionForm.get('description')!.value!,
-        category: this.suggestionForm.get('category')!.value!,
-        date: new Date(),
-        status: 'en_attente',
-        nbLikes: 0
-      };
-
-      ListSuggestionComponent.suggestions.push(newSuggestion);
-      this.router.navigate(['/suggestions']);
+      const suggestionData: any = this.suggestionForm.getRawValue();
+      
+      if (this.isUpdateMode) {
+        this.service.updateSuggestion(this.id, suggestionData).subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
+      } else {
+        this.service.addSuggestion(suggestionData).subscribe(() => {
+          this.router.navigate(['/suggestions']);
+        });
+      }
     }
   }
 }

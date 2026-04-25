@@ -10,8 +10,17 @@ const routes: Routes = [
     path: '',
     component: SuggestionsComponent,
     children: [
+      // Affiche la liste par défaut
       { path: '', component: ListSuggestionComponent },
-      { path: 'add', component: SuggestionFormComponent },  // ✅ Route formulaire
+      
+      // Route pour l'ajout d'une nouvelle suggestion 
+      { path: 'add', component: SuggestionFormComponent },
+      
+      // Route pour la modification d'une suggestion existante 
+      // L'id envoyé dans l'URL permet de charger les données 
+      { path: 'add/:id', component: SuggestionFormComponent },
+      
+      // Route pour afficher les détails d'une suggestion 
       { path: ':id', component: SuggDetailsComponent }
     ]
   }

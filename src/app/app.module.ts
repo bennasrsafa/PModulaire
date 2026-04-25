@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http'; // Importation nécessaire [cite: 51]
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './core/header/header.component';
@@ -14,13 +15,14 @@ import { NotfoundComponent } from './core/notfound/notfound.component';
     FooterComponent,
     HomeComponent,
     NotfoundComponent
-    // ✅ SuggestionFormComponent retiré ici, il est dans SuggestionsModule
   ],
   imports: [
     BrowserModule,
     AppRoutingModule
   ],
-  providers: [],
+  providers: [
+    provideHttpClient() // Ajout du provider HTTP [cite: 52]
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
